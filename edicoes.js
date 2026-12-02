@@ -1,5 +1,5 @@
 // Edições publicadas da plataforma: cores, transparência, títulos e chumbadores que todo mundo vê.
-// Gerado pelo botão "Publicar edições" em 02/12/2026, 14:33:58.
+// Gerado pelo botão "Publicar edições" em 02/12/2026, 16:49:06.
 // Para mudar: edite no site, clique em "Publicar edições" e envie o arquivo novo para o GitHub no lugar deste.
 window.EDICOES = {
   "tr-2012ks-11": {
@@ -9,16 +9,16 @@ window.EDICOES = {
       "PE100B": "#139a3c",
       "PE100C": "#139a3c",
       "PE100D": "#139a3c",
-      "S101": "#c41a1a",
-      "PE101A": "#c41a1a",
-      "PE101B": "#c41a1a",
-      "PE101C": "#c41a1a",
-      "PE101D": "#c41a1a",
-      "S102": "#c41a1a",
-      "PE102A": "#c41a1a",
-      "PE102B": "#c41a1a",
-      "PE102C": "#c41a1a",
-      "PE102D": "#c41a1a",
+      "S101": "#7f878d",
+      "PE101A": "#7f878d",
+      "PE101B": "#7f878d",
+      "PE101C": "#7f878d",
+      "PE101D": "#7f878d",
+      "S102": "#7f878d",
+      "PE102A": "#7f878d",
+      "PE102B": "#7f878d",
+      "PE102C": "#7f878d",
+      "PE102D": "#7f878d",
       "S103": "#139a3c",
       "PE103A": "#139a3c",
       "PE103B": "#139a3c",
@@ -63,19 +63,20 @@ window.EDICOES = {
       "PE-RD.13": "#139a3c",
       "PE-RD.14": "#139a3c",
       "PE-RD.15": "#139a3c",
-      "PISO 1": "#c41a1a",
-      "PISO 2": "#c41a1a",
+      "PISO 1": "#c2b80f",
+      "PISO 2": "#c2b80f",
       "PISO 3": "#c2b80f",
       "PISO 4": "#c2b80f",
       "PISO 5": "#139a3c",
       "PISO 6": "#139a3c",
       "PISO 7": "#139a3c",
-      "PISO 2 · engrossamento": "#c41a1a",
-      "VB5": "#c41a1a"
+      "PISO 2 · engrossamento": "#7f878d",
+      "VB5": "#c41a1a",
+      "Pilar existente D2": "#7f878d"
     },
     "transparencia": {
-      "PISO 1": 0.25,
-      "PISO 2": 0.25,
+      "PISO 1": 0.8,
+      "PISO 2": 0.8,
       "PISO 3": 0.8,
       "PISO 4": 0.8,
       "PISO 5": 0.8,
@@ -194,14 +195,14 @@ window.EDICOES = {
       "PES.25": "#139a3c",
       "S26": "#139a3c",
       "PES.26": "#139a3c",
-      "S29": "#c2b80f",
-      "PES.29": "#d9680f",
-      "S30": "#c2b80f",
-      "PES.30": "#d9680f",
-      "S33": "#c2b80f",
+      "S29": "#139a3c",
+      "PES.29": "#c2b80f",
+      "S30": "#139a3c",
+      "PES.30": "#c2b80f",
+      "S33": "#139a3c",
       "PES.33": "#c2b80f",
-      "S34": "#c2b80f",
-      "PES.34": "#c2b80f"
+      "S34": "#7f878d",
+      "PES.34": "#7f878d"
     }
   },
   "yy-2012ks-101": {
@@ -233,6 +234,10 @@ window.EDICOES = {
       "PE.1A": "#139a3c",
       "PE.1C": "#139a3c",
       "PE.1B": "#139a3c",
+      "Base existente": "#139a3c",
+      "B02a": "#139a3c",
+      "B01": "#139a3c",
+      "B02b": "#139a3c",
       "S2": "#139a3c",
       "VA.1": "#139a3c",
       "VA.2": "#139a3c",
@@ -240,6 +245,12 @@ window.EDICOES = {
       "PE.2B": "#139a3c",
       "S3": "#139a3c",
       "BE.1": "#139a3c"
+    },
+    "transparencia": {
+      "Base existente": 1,
+      "B02a": 1,
+      "B01": 1,
+      "B02b": 1
     }
   }
 };
