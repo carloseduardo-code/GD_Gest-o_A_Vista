@@ -1,5 +1,5 @@
 // Edições publicadas da plataforma: cores, transparência, títulos e chumbadores que todo mundo vê.
-// Gerado pelo botão "Publicar edições" em 20/11/2026, 12:05:25.
+// Gerado pelo botão "Publicar edições" em 02/12/2026, 14:33:58.
 // Para mudar: edite no site, clique em "Publicar edições" e envie o arquivo novo para o GitHub no lugar deste.
 window.EDICOES = {
   "tr-2012ks-11": {
@@ -67,9 +67,9 @@ window.EDICOES = {
       "PISO 2": "#c41a1a",
       "PISO 3": "#c2b80f",
       "PISO 4": "#c2b80f",
-      "PISO 5": "#c2b80f",
-      "PISO 6": "#c2b80f",
-      "PISO 7": "#c2b80f",
+      "PISO 5": "#139a3c",
+      "PISO 6": "#139a3c",
+      "PISO 7": "#139a3c",
       "PISO 2 · engrossamento": "#c41a1a",
       "VB5": "#c41a1a"
     },
@@ -195,9 +195,9 @@ window.EDICOES = {
       "S26": "#139a3c",
       "PES.26": "#139a3c",
       "S29": "#c2b80f",
-      "PES.29": "#c2b80f",
+      "PES.29": "#d9680f",
       "S30": "#c2b80f",
-      "PES.30": "#c2b80f",
+      "PES.30": "#d9680f",
       "S33": "#c2b80f",
       "PES.33": "#c2b80f",
       "S34": "#c2b80f",
