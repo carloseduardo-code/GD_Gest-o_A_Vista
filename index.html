@@ -658,7 +658,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const COMPANY = 'Gonçalves & Dias';
 const BG = 0x121211;
-const COLORS = { sapata: 0x8e959a, parede: 0xc0c5c8, pedestal: 0xccd0d3, existente: 0x86827c, aco: 0x5f7684, graute: 0x9ba1a5 };
+const COLORS = { sapata: 0x8e959a, parede: 0xc0c5c8, pedestal: 0xccd0d3, existente: 0x86827c, aco: 0x5f7684, graute: 0x9ba1a5, reaterro: 0x9a7b55 };
 const PROJECTS = (window.PROJETOS || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -1078,7 +1078,10 @@ function build(p) {
     const color = (key in paint ? paint[key] : pubColor) ?? baseColor;
     worldUV(geo, pieces.length + 1);
     // peças de aço (steel: true): pintura metálica lisa e fora do volume de concreto
-    const mesh = new THREE.Mesh(geo, d.steel
+    // reaterro (fill: true): solo fosco, fora do volume de concreto
+    const mesh = new THREE.Mesh(geo, d.fill
+      ? new THREE.MeshStandardMaterial({ color, roughness: 1, map: CONCRETE.map, bumpMap: CONCRETE.bump, bumpScale: 3 })
+      : d.steel
       ? new THREE.MeshStandardMaterial({ color, metalness: 0.35, roughness: 0.5 })
       : new THREE.MeshStandardMaterial({ color, roughness: 0.92, map: CONCRETE.map, bumpMap: CONCRETE.bump, bumpScale: 1.5 }));
     mesh.name = d.id;
@@ -1220,8 +1223,19 @@ function build(p) {
     } else top = new THREE.Vector3(best[0], box.max.y, best[1]);
     return { mesh: m, text: d.name ?? d.id, box, top, main: d.type !== 'pedestal', cat: nameCat(d) };
   });
-  // volumes e contagens só do concreto novo; a estrutura existente e o aço aparecem mas não entram na conta
-  const novas = pieces.filter((m) => !m.userData.existing && !m.userData.steel);
+  // volumes e contagens só do concreto novo; a estrutura existente, o aço e o reaterro aparecem mas não entram na conta
+  const novas = pieces.filter((m) => !m.userData.existing && !m.userData.steel && !m.userData.fill);
+  // reaterro: volume por grupo (área) e nº de camadas (partes de uma camada têm o mesmo id)
+  const fills = pieces.filter((m) => m.userData.fill);
+  const fillGroups = new Map();
+  for (const m of fills) {
+    const g = m.userData.group || p.code;
+    const e = fillGroups.get(g) || { vol: 0, ids: new Set() };
+    e.vol += m.userData.vol;
+    e.ids.add(m.userData.id);
+    fillGroups.set(g, e);
+  }
+  const fill = { vol: fills.reduce((a, m) => a + m.userData.vol, 0), n: new Set(fills.map((m) => m.userData.id)).size, groups: fillGroups };
   const groups = new Map();
   for (const m of novas) {
     const g = m.userData.group || p.code;
@@ -1231,7 +1245,7 @@ function build(p) {
     groups.set(g, e);
   }
   const vol = novas.reduce((a, m) => a + m.userData.vol, 0);
-  const b = { p, group, pieces, count: novas.length, dims, dimLabels, tags, names, bounds, groups, vol, paint, opacity: opa, dimMat, locMat,
+  const b = { p, group, pieces, count: novas.length, fill, dims, dimLabels, tags, names, bounds, groups, vol, paint, opacity: opa, dimMat, locMat,
     bolts: loadBolts(p.id), toWorld: (X, Y, H, at) => P(X, Y, H).add(shift(at)) };
   for (const m of pieces.filter(canBolt)) {
     const k = m.userData.key;
@@ -1586,6 +1600,7 @@ function showTV() {
       ${t.bolts ? kpi(int(t.bolts), 'chumbadores') : ''}
       ${t.plates ? kpi(int(t.plates), t.plates === 1 ? 'chapa gabarito' : 'chapas gabarito') : ''}
       ${t.steel ? kpi(`${fmt(t.kg)} kg`, 'de aço') : ''}
+      ${b.fill.n ? kpi(`${fmt(b.fill.vol)} m³`, 'de reaterro') : ''}
     </div>`;
   fitLine($('tvInfo').querySelector('.tv-code'));
 }
@@ -1792,6 +1807,9 @@ function renderDetails(b) {
     <p class="d-sum${p.summary ? '' : ' empty'}">${p.summary ? esc(p.summary) : 'Sem descrição.'}</p>
     <div class="d-total main"><span>Concreto · ${plural(b.count, 'peça', 'peças')}</span><b>${fmt(b.vol)} m³</b></div>
     ${b.groups.size > 1 ? `<div class="d-groups">${groups}</div>` : ''}
+    ${b.fill.n ? `<div class="d-total main"><span>Reaterro · ${plural(b.fill.n, 'camada', 'camadas')}</span><b>${fmt(b.fill.vol)} m³</b></div>
+    <div class="d-groups">${[...b.fill.groups].map(([g, e]) =>
+      `<button type="button" class="d-group" data-group="${esc(g)}">${esc(g)}<b>${fmt(e.vol)} m³</b>${plural(e.ids.size, 'camada', 'camadas')}</button>`).join('')}</div>` : ''}
     ${steel ? `<div class="d-total"><span>Estrutura metálica · ${plural(steel, 'peça', 'peças')}</span><b>${fmt(kg)} kg</b></div>` : ''}
     ${bolts ? `<div class="d-total"><span>Chumbadores</span><b>${bolts} un.</b></div>` : ''}
     ${plates ? `<div class="d-total"><span>Chapas gabarito</span><b>${plates} un.</b></div>` : ''}
@@ -1952,7 +1970,7 @@ function loadOpacity(id) {
 }
 const saveOpacity = (b) => store(opacityKey(b.p.id), b.opacity);
 // opacidade inicial: a do projeto; a estrutura existente começa bem apagada
-const fileOpacity = (u) => u.opacity ?? (u.existing ? 0.3 : 1);
+const fileOpacity = (u) => u.opacity ?? (u.existing ? 0.3 : u.fill ? 0.55 : 1);
 // opacidade de partida: a publicada ou, sem ela, a do arquivo do projeto
 const baseOpacity = (u) => u.pubOpacity ?? fileOpacity(u);
 function applyOpacity(m, o) {
@@ -2261,10 +2279,12 @@ function focusTag(b, t) {
   markView(null);
   select(null);
   if (!items.length) return;
-  const conc = items.filter((m) => !m.userData.steel), aco = items.filter((m) => m.userData.steel);
+  const conc = items.filter((m) => !m.userData.steel && !m.userData.fill), aco = items.filter((m) => m.userData.steel);
+  const solo = items.filter((m) => m.userData.fill);
   showInfo('Conjunto', t.text, [
     ['Peças', items.map((m) => m.userData.id).join(', ')],
     ...(conc.length ? [['Concreto', `${fmt(conc.reduce((a, m) => a + m.userData.vol, 0))} m³`]] : []),
+    ...(solo.length ? [['Reaterro', `${fmt(solo.reduce((a, m) => a + m.userData.vol, 0))} m³`]] : []),
     ...(aco.length ? [['Aço', `${fmt(aco.reduce((a, m) => a + (m.userData.weight || 0), 0))} kg`]] : []),
   ], items);
 }
@@ -2303,7 +2323,7 @@ function select(m) {
   glow(m);
   if (!m) { info.hidden = true; return; }
   const u = m.userData;
-  showInfo(`${u.group ? `${u.group} · ` : ''}${u.kind}`, u.id, [...u.rows, u.steel ? ['Peso', `${fmt(u.weight || 0)} kg`] : ['Concreto', `${fmt(u.vol)} m³`]], [m],
+  showInfo(`${u.group ? `${u.group} · ` : ''}${u.kind}`, u.id, [...u.rows, u.steel ? ['Peso', `${fmt(u.weight || 0)} kg`] : [u.fill ? 'Volume' : 'Concreto', `${fmt(u.vol)} m³`]], [m],
     canBolt(m) ? boltSection(m) : null);
 }
 canvas.addEventListener('pointerdown', (e) => {
