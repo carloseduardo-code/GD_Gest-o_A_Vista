@@ -475,6 +475,11 @@
         <label class="search">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
           <input type="search" id="search" placeholder="Buscar código, nome ou peça" aria-label="Buscar projetos" autocomplete="off"></label>
+        <div class="seg" id="yearSeg" role="group" aria-label="Ano das obras">
+          <button type="button" data-year="" class="on">Todas</button>
+          <button type="button" data-year="2026">Obras 2026</button>
+          <button type="button" data-year="2027">Obras 2027</button>
+        </div>
         <div class="seg" id="sortSeg" role="group" aria-label="Ordenar projetos">
           <button type="button" data-sort="recentes" class="on">Recentes</button>
           <button type="button" data-sort="concreto">Concreto</button>
@@ -1410,7 +1415,9 @@ function renderGallery() {
 }
 
 // busca e ordem dos cartões: só esconde e reordena os que já existem (as miniaturas não são refeitas)
-let sortBy = 'recentes';
+let sortBy = 'recentes', yearBy = '';
+// ano da obra (campo obra do projeto; sem ele, 2026)
+const obraAno = (p) => String(p.orig?.obra ?? p.obra ?? 2026);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // a busca acha o projeto pelo código, título, descrição ou pelo nome de uma peça ou grupo dele (S10, RD1, Fila A…)
 const haystack = new Map();
@@ -1426,17 +1433,24 @@ function applyGalleryView() {
   let shown = 0;
   for (const p of order) {
     const card = box.querySelector(`[data-card="${p.id}"]`);
-    const hit = !q || q.split(/\s+/).every((w) => searchText(p).includes(w));
+    const hit = (!yearBy || obraAno(p) === yearBy) && (!q || q.split(/\s+/).every((w) => searchText(p).includes(w)));
     card.hidden = !hit;
     if (hit) shown++;
     box.appendChild(card);
   }
   const add = box.querySelector('.card.new');
-  if (add) { box.appendChild(add); add.hidden = !!q; }
+  if (add) { box.appendChild(add); add.hidden = !!q || !!yearBy; }
   $('emptyMsg').hidden = shown > 0 || !PROJECTS.length;
-  $('galleryCount').textContent = q ? `${shown} de ${PROJECTS.length}` : plural(PROJECTS.length, 'projeto', 'projetos');
+  $('galleryCount').textContent = q || yearBy ? `${shown} de ${PROJECTS.length}` : plural(PROJECTS.length, 'projeto', 'projetos');
 }
 $('search').addEventListener('input', applyGalleryView);
+$('yearSeg').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-year]');
+  if (!b) return;
+  yearBy = b.dataset.year;
+  $('yearSeg').querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+  applyGalleryView();
+});
 $('sortSeg').addEventListener('click', (e) => {
   const k = e.target.closest('[data-sort]')?.dataset.sort;
   if (!k) return;
