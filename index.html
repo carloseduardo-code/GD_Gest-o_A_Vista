@@ -476,9 +476,9 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
           <input type="search" id="search" placeholder="Buscar código, nome ou peça" aria-label="Buscar projetos" autocomplete="off"></label>
         <div class="seg" id="yearSeg" role="group" aria-label="Ano das obras">
-          <button type="button" data-year="" class="on">Todas</button>
+          <button type="button" data-year="">Todas</button>
           <button type="button" data-year="2026">Obras 2026</button>
-          <button type="button" data-year="2027">Obras 2027</button>
+          <button type="button" data-year="2027" class="on">Obras 2027</button>
         </div>
         <div class="seg" id="sortSeg" role="group" aria-label="Ordenar projetos">
           <button type="button" data-sort="recentes" class="on">Recentes</button>
@@ -1415,7 +1415,7 @@ function renderGallery() {
 }
 
 // busca e ordem dos cartões: só esconde e reordena os que já existem (as miniaturas não são refeitas)
-let sortBy = 'recentes', yearBy = '';
+let sortBy = 'recentes', yearBy = '2027';
 // ano da obra (campo obra do projeto; sem ele, 2026)
 const obraAno = (p) => String(p.orig?.obra ?? p.obra ?? 2026);
 const norm = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
