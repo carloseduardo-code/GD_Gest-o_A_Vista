@@ -56,6 +56,10 @@
       { id: 'D9', group: 'Demolição', kind: 'Estacionamento', type: 'parede', existing: true, demo: true, color: 0xc8553d, opacity: 1,
         plan: [[7340, 2240], [6670, 2240], [6670, 50], [7340, 50]], h: [0, 15],
         rows: [["Serviço", "Demolição"], ["Etapa", "a definir (cronograma)"], ["Área em planta", "146,7 m²"], ["Tipo", "Pavimento"], ["Altura estimada", "0,15 m"]] },
+      { id: 'LIM1', group: 'Demolição', kind: 'Linha de limite D4/D5/D6', type: 'parede', existing: true, noName: true, color: 0x1a1a1a, opacity: 1, box: [885, 915, 3205, 3835, 380, 392], rows: [['Limite','divisa entre D4, D5 e D6']] },
+      { id: 'LIM2', group: 'Demolição', kind: 'Linha de limite D4/D5/D6', type: 'parede', existing: true, noName: true, color: 0x1a1a1a, opacity: 1, box: [885, 1595, 3205, 3235, 380, 392], rows: [['Limite','divisa entre D4, D5 e D6']] },
+      { id: 'LIM3', group: 'Demolição', kind: 'Linha de limite D4/D5/D6', type: 'parede', existing: true, noName: true, color: 0x1a1a1a, opacity: 1, box: [1565, 1595, 1455, 3235, 380, 392], rows: [['Limite','divisa entre D4, D5 e D6']] },
+      { id: 'LIM4', group: 'Demolição', kind: 'Linha de limite D4/D5/D6', type: 'parede', existing: true, noName: true, color: 0x1a1a1a, opacity: 1, box: [1565, 4305, 2755, 2785, 380, 392], rows: [['Limite','divisa entre D4, D5 e D6']] },
     ],
     tags: [
       { text: 'I1', at: [3735, 5560, 560] },
